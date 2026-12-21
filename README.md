@@ -19,14 +19,18 @@ python3 skills/wine-list-audit/scripts/audit_list.py \
   --menu skills/wine-list-audit/examples/juniper-table-menu.txt
 
 # Check an assistant's reply against a fictional list
+# (this sample is a bad reply on purpose, so the script exits 1)
 python3 skills/house-somm/scripts/check_reply.py \
   --list skills/house-somm/examples/copper-fig-list.csv \
   --reply skills/house-somm/examples/reply-bad-invented.md
 
 # Flag fabrication in an AI wine answer
+# (also a bad sample on purpose: exit code 1 means it found problems)
 python3 skills/wine-fact-guard/scripts/fact_guard.py \
   skills/wine-fact-guard/examples/answer-auction-lots.md
 ```
+
+Exit code 0 means nothing was flagged and 1 means the script found problems, so the second and third examples exit 1 by design. If you run them in a script with `set -e`, add `|| true`.
 
 Then swap in your own files. Your wine list can be a spreadsheet export or text pasted into a file (or piped in with `-`).
 
